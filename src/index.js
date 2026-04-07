@@ -1,18 +1,45 @@
-const player1 = {
-    name: 'Mario',
-    speed: 4,
-    Maneuverability: 3,
-    power: 3,
-    score: 0,
-};
+const characters = [
+    {name: 'Mario', speed: 4, Maneuverability: 3, power: 3},
+    {name: 'Luigi', speed: 3, Maneuverability: 4, power: 3},
+    {name: 'Peach', speed: 3, Maneuverability: 3, power: 4},
+    {name: 'Bowser', speed: 2, Maneuverability: 2, power: 5},
+    {name: 'Yoshi', speed: 4, Maneuverability: 4, power: 2},
+    {name: 'Toad', speed: 5, Maneuverability: 2, power: 3},
+    {name: 'Donkey Kong', speed: 3, Maneuverability: 2, power: 5},
+    {name: 'Wario', speed: 3, Maneuverability: 3, power: 4},
+];
 
-const player2 = {
-    name: 'Luigi',
-    speed: 3,
-    Maneuverability: 4,
-    power: 3,
-    score: 0,
-};
+const readline = require('readline');
+
+async function selectCharacter(playerName) {
+    const rl = readline.createInterface({
+        input: process.stdin,
+        output: process.stdout
+    });
+
+    console.log(`\n🎮 ${playerName}, escolha seu personagem:`);
+
+    characters.forEach((char, index) => {
+        console.log(`${index + 1} - ${char.name}`);
+    });
+
+    return new Promise((resolve) => {
+        rl.question('Digite o número do personagem: ', (answer) => {
+            const index = parseInt(answer) - 1;
+
+            if (characters[index]) {
+                const selected = { ...characters[index], score: 0 };
+                console.log(`✅ ${playerName} escolheu ${selected.name}!\n`);
+                rl.close();
+                resolve(selected);
+            } else {
+                console.log('❌ Opção inválida, tente novamente.');
+                rl.close();
+                resolve(selectCharacter(playerName));
+            }
+        });
+    });
+}
 
 async function RollDice() {
    return Math.floor(Math.random() * 6) + 1;
@@ -153,6 +180,10 @@ async function playRaceEngine(character1, character2) {
 
 (async function main() {
     console.log('Welcome to the Mario Kart Game!');
+
+     const player1 = await selectCharacter("Jogador 1");
+    const player2 = await selectCharacter("Jogador 2");
+
     console.log(`🏁🚨 Corrida entre ${player1.name} e ${player2.name} começando!`);
 
     await playRaceEngine(player1, player2);

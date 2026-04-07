@@ -60,7 +60,7 @@
             <td style="border: 1px solid black; text-align: center;">
                 <p>Velocidade: 3</p>
                 <p>Manobrabilidade: 4</p>
-                <p>Poder: 4</p>
+                <p>Poder: 3</p>
             </td>
             <td style="border: 1px solid black; text-align: center;">
                 <p>Donkey Kong</p>
